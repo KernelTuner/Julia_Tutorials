@@ -85,4 +85,4 @@ __pycache__/
 /02-Parallel-Programming/Dagger/.console-update.tmp
 
 # KernelTuner cachefiles
-02-Parallel-Programming/KernelTuner/**/*.json
+*.json
