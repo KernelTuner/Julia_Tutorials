@@ -20,7 +20,7 @@ platform isa CPUPlatform && error(
         "On a cluster, make sure this notebook runs on a GPU compute node.")
 GPUDiscovery.installed(platform) || GPUDiscovery.install(platform)
 
-Pkg.add(name="KernelTuner", version="1.3.1")
+Pkg.add(name="KernelTuner", version="1.3.2")
 # Pkg.develop(path="../../KernelTuner.jl")
 
 function is_system_dark_mode()

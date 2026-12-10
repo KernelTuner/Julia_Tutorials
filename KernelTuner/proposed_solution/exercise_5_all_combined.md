@@ -13,13 +13,17 @@ results_combined, env_combined = with_live_tuning_plot(cachefile_energy; plotter
         restrictions=restrictions,
         grid_div_x=("block_size_x", "Q"), grid_div_y=("block_size_y", "P"),
         verbose=true,
-        observers=[energy_observer],        # measure energy (Section 4.2)
-        objective=energy_key,               # and optimize for it
-        objective_higher_is_better=false,   # lower energy is better
+        metrics=metrics_combined,           # the metrics of Section 4.4, plus GFLOP/J
+        # # single objective
+        # objective=energy_key,           # the strategy minimizes energy, the plot shows both time and energy
+        # objective_higher_is_better=false,   # lower energy is better
+        # strategy="genetic_algorithm",
+        # # multi-objective
+        objectives=["time" => false, "GFLOP/J" => true],
+        strategy="nsga2",
         answer=answer,                      # verify the output (Section 4.1)
         atol=1e-5,
         strategy="genetic_algorithm",
-        metrics=metrics_combined,           # the metrics of Section 4.4, plus GFLOP/J
         cache=cachefile_energy,             # cache the results (Section 3.3)
     )
 end
